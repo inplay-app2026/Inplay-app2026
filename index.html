@@ -2,67 +2,58 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INPLAYG</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>INPLAY</title>
+
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-font-family:Arial,sans-serif;
-background:#101827;
-color:white;
-}
-header{
-background:#172b45;
-padding:22px;
-text-align:center;
-font-size:28px;
-font-weight:bold;
-color:#00e5ff;
-}
-.container{padding:20px}
-.card{
-background:#20344e;
-padding:20px;
-border-radius:12px;
-margin-bottom:15px;
-}
+body{margin:0;background:#101827;color:white;font-family:Arial}
+header{padding:20px;background:#172b45;display:flex;justify-content:space-between}
+.logo{font-size:27px;color:#00e5ff;font-weight:bold}
+.balance{background:#263b58;padding:10px;border-radius:20px}
+nav{display:flex;justify-content:space-around;background:#172b45;padding:15px 2px;position:sticky;top:0}
+nav button{background:none;color:white;border:0;font-size:12px}
+main{padding:15px}
+.page{display:none}
+.active{display:block}
+.banner{padding:30px 20px;border-radius:18px;background:linear-gradient(120deg,#0649a8,#7928ca)}
 h2{color:#00e5ff}
-button{
-background:#00c9a7;
-border:0;
-padding:12px 20px;
-border-radius:8px;
-font-weight:bold;
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card,.item{background:#1c304b;padding:20px;border-radius:15px;margin:12px 0}
+.item{text-align:center}
+.btn{background:#00d5ff;border:0;padding:12px 20px;border-radius:9px;font-weight:bold}
+input{width:100%;padding:14px;margin:8px 0;border:0;border-radius:8px}
 footer{text-align:center;padding:20px;color:#aaa}
 </style>
 </head>
+
 <body>
 
-<header>INPLAYG</header>
+<header>
+<div class="logo">INPLAYG</div>
+<div class="balance">₹ <span id="money">0</span></div>
+</header>
 
-<div class="container">
-<div class="card">
-<h2>Welcome to INPLAYG</h2>
-<p>Your Sports & Rewards Platform</p>
-<button onclick="alert('Welcome to INPLAYG!')">
-Get Started
-</button>
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('reels')">🎬 Reels</button>
+<button onclick="show('shop')">🛍 Shop</button>
+<button onclick="show('wallet')">💰 Wallet</button>
+<button onclick="show('profile')">👤 Profile</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<div class="banner">
+<h1>WELCOME TO INPLAY</h1>
+<p>PLAY • EXPLORE • CONNECT</p>
+<button class="btn" onclick="show('shop')">Explore Now</button>
 </div>
 
-<div class="card">
-<h2>My Rewards</h2>
-<p>Points: 0</p>
-</div>
-
-<div class="card">
-<h2>My Profile</h2>
-<p>Welcome User</p>
-</div>
-</div>
-
-<footer>INPLAYG © 2026</footer>
-
-</body>
-  </html>
+<h2>Discover INPLAY</h2>
+<div class="grid">
+<div class="item">🎬<p>Short Videos</p></div>
+<div class="item">🛍️<p>Shopping</p></div>
+<div class="item">🎮<p>Games
