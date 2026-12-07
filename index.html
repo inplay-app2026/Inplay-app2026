@@ -25,10 +25,43 @@ h2{color:#00e5ff}
 .btn{background:#00d5ff;border:0;padding:12px 20px;border-radius:9px;font-weight:bold}
 input{width:100%;padding:14px;margin:8px 0;border:0;border-radius:8px}
 footer{text-align:center;padding:20px;color:#aaa}
+#auth{max-width:420px;margin:50px auto;padding:22px;background:#1c304b;border-radius:18px}
+#auth h1{color:#00e5ff;text-align:center}
+#message{color:#00e5ff;text-align:center}
+.hidden{display:none!important}
 </style>
 </head>
 
 <body>
+
+<div id="auth">
+<h1>INPLAY</h1>
+<p style="text-align:center">PLAY • EXPLORE • CONNECT</p>
+
+<div id="loginBox">
+<h2>Login</h2>
+<form id="loginForm">
+<input id="loginEmail" type="email" placeholder="Enter Email" required>
+<input id="loginPassword" type="password" placeholder="Enter Password" required>
+<button class="btn" type="submit">Login</button>
+</form>
+<p>New User? <button class="btn" onclick="toggleAuth(false)">Sign Up</button></p>
+</div>
+
+<div id="signupBox" class="hidden">
+<h2>Create Account</h2>
+<form id="signupForm">
+<input id="signupEmail" type="email" placeholder="Enter Email" required>
+<input id="signupPassword" type="password" placeholder="Create Password (6+ characters)" minlength="6" required>
+<button class="btn" type="submit">Create Account</button>
+</form>
+<p>Already registered? <button class="btn" onclick="toggleAuth(true)">Login</button></p>
+</div>
+
+<p id="message"></p>
+</div>
+
+<div id="app" class="hidden">
 
 <header>
 <div class="logo">INPLAYG</div>
@@ -51,9 +84,142 @@ footer{text-align:center;padding:20px;color:#aaa}
 <p>PLAY • EXPLORE • CONNECT</p>
 <button class="btn" onclick="show('shop')">Explore Now</button>
 </div>
-
 <h2>Discover INPLAY</h2>
 <div class="grid">
 <div class="item">🎬<p>Short Videos</p></div>
 <div class="item">🛍️<p>Shopping</p></div>
-<div class="item">🎮<p>Games
+<div class="item">🎮<p>Games</p></div>
+<div class="item">👥<p>Community</p></div>
+</div>
+</section>
+
+<section id="reels" class="page">
+<h2>INPLAY Reels</h2>
+<div class="card">
+<h3>Short Videos</h3>
+<p>Videos section coming soon.</p>
+</div>
+</section>
+
+<section id="shop" class="page">
+<h2>INPLAY Shop</h2>
+<div class="card">
+<h3>🛍 Shopping</h3>
+<p>Products will be added soon.</p>
+</div>
+</section>
+
+<section id="wallet" class="page">
+<h2>My Wallet</h2>
+<div class="card">
+<h3>Available Balance</h3>
+<h1>₹ <span id="walletMoney">0</span></h1>
+<p>Wallet features coming soon.</p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>My Profile</h2>
+<div class="card">
+<h3>👤 User Account</h3>
+<p id="userEmail"></p>
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 INPLAY. All Rights Reserved.</p>
+</footer>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// APNI FIREBASE CONFIG YAHAN DAALEIN
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDWRydgSSDPDpRfGsEObdBmahEn20W_daY",
+  authDomain: "inplay-48545.firebaseapp.com",
+  projectId: "inplay-48545",
+  storageBucket: "inplay-48545.firebasestorage.app",
+  messagingSenderId: "710318299669",
+  appId: "1:710318299669:web:4cd50f24a2599f587ccc1c"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+
+window.toggleAuth = function(login){
+document.getElementById("loginBox").classList.toggle("hidden",!login);
+document.getElementById("signupBox").classList.toggle("hidden",login);
+document.getElementById("message").textContent="";
+};
+
+// SIGNUP
+document.getElementById("signupForm").addEventListener("submit",async(e)=>{
+e.preventDefault();
+
+const email=document.getElementById("signupEmail").value;
+const password=document.getElementById("signupPassword").value;
+
+try{
+await createUserWithEmailAndPassword(auth,email,password);
+document.getElementById("message").textContent="Account created successfully!";
+}catch(error){
+document.getElementById("message").textContent=error.message;
+}
+});
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit",async(e)=>{
+e.preventDefault();
+
+const email=document.getElementById("loginEmail").value;
+const password=document.getElementById("loginPassword").value;
+
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(error){
+document.getElementById("message").textContent=error.message;
+}
+});
+
+// AUTH CHECK
+onAuthStateChanged(auth,(user)=>{
+if(user){
+document.getElementById("auth").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+document.getElementById("userEmail").textContent=user.email;
+}else{
+document.getElementById("auth").classList.remove("hidden");
+document.getElementById("app").classList.add("hidden");
+}
+});
+
+// LOGOUT
+window.logout=async function(){
+await signOut(auth);
+};
+
+// PAGE NAVIGATION
+window.show=function(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+};
+
+</script>
+</body>
+  </html>
