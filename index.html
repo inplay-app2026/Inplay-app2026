@@ -176,7 +176,13 @@ const email=document.getElementById("signupEmail").value;
 const password=document.getElementById("signupPassword").value;
 
 try{
-await createUserWithEmailAndPassword(auth,email,password);
+const userCredential = await createUserWithEmailAndPassword(auth,email,password);
+  await addDoc(collection(db,"users"),{
+  uid: userCredential.user.uid,
+  email: userCredential.user.email,
+  status: "Active",
+  createdAt: new Date().toISOString()
+});
 document.getElementById("message").textContent="Account created successfully!";
 }catch(error){
 document.getElementById("message").textContent=error.message;
